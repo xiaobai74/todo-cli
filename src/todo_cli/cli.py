@@ -1,6 +1,6 @@
 from argparse import ArgumentParser
-from storage import JsonStorage
-from manager import TaskManager
+from todo_cli.storage import JsonStorage
+from todo_cli.manager import TaskManager
 from pathlib import Path
 
 

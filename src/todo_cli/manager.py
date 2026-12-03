@@ -1,8 +1,8 @@
 import functools
 from traceback import format_stack
 
-from models import Task
-from storage import JsonStorage
+from todo_cli.models import Task
+from todo_cli.storage import JsonStorage
 from collections import Counter
 
 def persists(func):

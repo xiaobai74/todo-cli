@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from models import Task
+from todo_cli.models import Task
 from dataclasses import asdict
 
 class JsonStorage:
