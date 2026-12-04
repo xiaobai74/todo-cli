@@ -17,5 +17,7 @@ data/
 .pytest_cache/
 .coverage
 htmlcov/
+pytest-of-*/
 
-echo "pytest-of-*/" >> .gitignore
+# 打包产物
+dist/
