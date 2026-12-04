@@ -2,6 +2,7 @@ from argparse import ArgumentParser
 from todo_cli.storage import JsonStorage
 from todo_cli.manager import TaskManager
 from pathlib import Path
+import os
 
 
 def build_parser() -> ArgumentParser:
@@ -99,13 +100,23 @@ def cmd_stats(manager, args):
             name = tag or "（无标签）"
             print(f"    {name:<10}{count:>4}")
 
+def get_data_file() -> Path:
+    """数据文件位置：优先环境变量，其次项目根目录下的 data/。"""
+    env_dir = os.environ.get("TODO_DATA_DIR")
+    if env_dir:
+        data_dir = Path(env_dir)
+    else:
+        # cli.py 在 src/todo_cli/，往上两级是项目根目录
+        project_root = Path(__file__).resolve().parents[2]
+        data_dir = project_root / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    return data_dir / "tasks.json"
 
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
 
-    data_file = Path(__file__).resolve().parent / "tasks.json"          #确保数据文件随着项目代码走
-    manager = TaskManager(JsonStorage(data_file))
+    manager = TaskManager(JsonStorage(get_data_file()))
 
     handlers = {
         "add": cmd_add,
