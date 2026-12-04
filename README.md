@@ -1,5 +1,7 @@
 # Todo CLI
 
+[![Tests](https://github.com/xiaobai74/todo-cli/actions/workflows/test.yml/badge.svg)](https://github.com/xiaobai74/todo-cli/actions/workflows/test.yml)
+
 一个在终端里管理待办事项的工具。数据存在本地，关掉再开还在。
 
 ## 功能
