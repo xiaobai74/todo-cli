@@ -11,7 +11,7 @@ class JsonStorage:
     def load(self) -> tuple[int, list[Task]]:
 
         try:
-            with open(self.path, 'r', encoding="utf-8") as f:
+            with open(self.path, 'r', encoding="utf-8-sig") as f:
                 data = json.load(f)
                 next_id = data['next_id']
                 tasks_data = data['tasks']
