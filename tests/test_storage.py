@@ -27,3 +27,16 @@ def test_save_and_load_roundtrip(tmp_path):
     assert next_id == 3
     assert len(tasks) == 2
     assert tasks[0].content == "买牛奶"
+
+def test_load_file_with_bom(tmp_path):
+    """记事本存的带 BOM 文件也能正常读（Day10 修的 bug）。"""
+    path = tmp_path / "tasks.json"
+    path.write_text(
+        '{"next_id": 3, "tasks": [{"id": 1, "content": "买牛奶"}]}',
+        encoding= "utf-8-sig",
+    )
+
+    next_id, tasks = JsonStorage(path).load()
+
+    assert next_id == 3
+    assert tasks[0].content == "买牛奶"
