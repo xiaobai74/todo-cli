@@ -7,7 +7,7 @@ def test_load_missing_file_returns_empty(tmp_path):
     storage = JsonStorage(tmp_path / "not_exist.json")
     next_id, tasks = storage.load()
 
-    assert next_id == 99 #测试改动位置
+    assert next_id == 1
     assert tasks == []
 
 def test_load_corrupted_file_raises(tmp_path):
