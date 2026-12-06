@@ -23,5 +23,8 @@ jobs:
       - name: 安装依赖
         run: uv sync --dev
 
+      - name: 类型检查
+        run: uv run mypy src
+
       - name: 跑测试
         run: uv run pytest -v

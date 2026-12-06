@@ -1,5 +1,5 @@
 import functools
-from traceback import format_stack
+from typing import Any
 
 from todo_cli.models import Task
 from todo_cli.storage import JsonStorage
@@ -14,25 +14,27 @@ def persists(func):
     return wrapper
 
 class TaskManager:
-    def __init__(self, storage):
-        self.storage = storage
-        # 这里要做什么？
+
+    def __init__(self, storage: JsonStorage) -> None:
+        self.next_id: int
+        self.tasks: list[Task]
+        self.storage: JsonStorage = storage
         self.next_id,self.tasks = storage.load()
 
-    def _save(self):
+    def _save(self) -> None:
         self.storage.save(next_id=self.next_id,tasks=self.tasks)
 
     @persists
-    def add(self, content, tag="", priority=2, note="") -> Task:
+    def add(self, content: str, tag:str="", priority:int=2, note:str="") -> Task:
         """添加任务，返回新任务。"""
         task = Task(id=self.next_id, content=content, tag=tag, priority=priority, note=note)
         self.tasks.append(task)
         self.next_id += 1
         return task
 
-    def list(self, tag=None, done=None) -> list[Task]:
+    def list(self, tag: str | None=None, done: bool | None=None) -> list[Task]:
         """列出任务。"""
-        result = []
+        result:list[Task] = []
         for task in self.tasks:
             if tag is not None and task.tag != tag:
                 continue
@@ -57,7 +59,7 @@ class TaskManager:
                 return self.tasks.pop(i)  # ← 按索引删，返回被删的
         raise ValueError(f"任务 {task_id} 不存在")
 
-    def stats(self) -> dict:
+    def stats(self) -> dict[str, Any]:
         """返回统计数据。"""
         #需要注意Task不可哈希，即Task可变，不能直接使用Counter
         total = len(self.tasks)
