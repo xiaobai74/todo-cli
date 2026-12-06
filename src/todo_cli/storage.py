@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from todo_cli.models import Task
 from dataclasses import asdict
+import os
 
 class JsonStorage:
 
@@ -25,9 +26,10 @@ class JsonStorage:
 
     def save(self, next_id: int, tasks: list[Task]) -> None:
         list_file = {"next_id": next_id, "tasks": [asdict(t) for t in tasks]}
-
-        with open(self.path, 'w', encoding="utf-8") as f:
+        tmp_path = self.path.with_suffix(".json.tmp")   #创建临时文件
+        with open(tmp_path, 'w', encoding="utf-8") as f:
             json.dump(list_file, f, ensure_ascii=False, indent=2)
+        os.replace(tmp_path, self.path)     #替换文件
 
 #测试用，不用管
 # if __name__ == "__main__":
