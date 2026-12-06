@@ -27,7 +27,6 @@ class TaskManager:
     @persists
     def add(self, content: str, tag:str="", priority:int=2, note:str="") -> Task:
         """添加任务，返回新任务。"""
-        task_id: int = str(self.next_id)
         task = Task(id=self.next_id, content=content, tag=tag, priority=priority, note=note)
         self.tasks.append(task)
         self.next_id += 1
